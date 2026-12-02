@@ -1,23 +1,50 @@
 # com.automation.exercise.groove
 
+Automação de testes BDD (Cucumber + TestNG) com cenários de UI (Selenium WebDriver) e de API (REST Assured).
 
-Para realizar a execução do projeto é necessario a instalação das seguintes ferramentas:
+## Stack
 
-Eclipse versão oxygen:
-https://www.eclipse.org/downloads/packages/release/oxygen
+| Ferramenta | Versão |
+|---|---|
+| Java | 17+ |
+| Maven | 3.9+ |
+| Cucumber-JVM | 8.1.0 |
+| TestNG | 7.12.0 |
+| Selenium | 4.54.0 |
+| REST Assured | 6.3.0 |
+| Datafaker | 2.7.0 |
 
+## Pré-requisitos
 
-Testng:
-http://marketplace.eclipse.org/content/testng-eclipse
+- JDK 17 ou superior
+- Maven 3.9 ou superior
+- Google Chrome instalado
 
+Não é necessário baixar o ChromeDriver: o Selenium Manager (embutido no Selenium 4) baixa automaticamente o driver compatível com o Chrome instalado.
 
-Cucumber:
-https://marketplace.eclipse.org/content/cucumber-eclipse-plugin
+## Estrutura
 
+```
+src/test/java/com/automation/exercise/groove
+├── TestRunner.java   # runner Cucumber + TestNG
+├── pages/            # page objects (UI e API)
+├── steps/            # step definitions
+└── support/          # DriverFactory e hooks
+src/test/resources/features   # arquivos .feature
+```
 
-Maven:
-https://maven.apache.org/download.cgi
+## Execução
 
-para executar a automação é necessario que as dependencias do maven sejam instaladas então dentro da pasta raiz do projetos no cmd basta executar o comando: mvn clean install
+```bash
+mvn clean test
+```
 
-depois executar a classe testRunner clicando com o botão direito do mouse run as> TestNg Test
+Para executar o Chrome em modo headless:
+
+```bash
+mvn clean test -Dheadless=true
+```
+
+Também é possível executar a classe `TestRunner` pela IDE (Run as > TestNG Test).
+
+Relatórios gerados em `target/cucumber-report.html` e `target/cucumber-report.json`.
